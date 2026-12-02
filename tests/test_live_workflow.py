@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import json
 
-from tests.fixtures_local import CatalogCase
+from tests.fixtures_local import SAMPLE, CatalogCase
 from quay_fittings.server import Credentials, make_server
 
 
@@ -89,3 +89,27 @@ class TestLiveWorkflow(CatalogCase):
         self.assertFalse(after['items'])
         historical = self.perform(gear_edition_id=1)
         self.assertEqual([item['terminal_yard'] for item in legacy['items']], [item['terminal_yard'] for item in historical['items']])
+
+    def test_lexicon_rollout_flow_over_http(self):
+        status, inventory = self.call('/routes')
+        self.assertEqual(status, 200)
+        for path in ('/api/lexicon/rehearsals', '/api/lexicon/commits', '/api/lexicon/cancellations'):
+            self.assertIn(path, inventory['routes']['POST'])
+        lexicon_batch = json.loads((SAMPLE.parent / 'lexicon_batch.json').read_text(encoding='utf-8'))
+        status, denied = self.call('/api/lexicon/rehearsals', lexicon_batch)
+        self.assertEqual((status, denied['error']), (403, 'operator-required'))
+        status, ruling = self.call('/api/lexicon/rehearsals', lexicon_batch, 'runtime-proof-key')
+        self.assertEqual(status, 200)
+        self.assertEqual((ruling['adopt'], sorted(ruling['hold'])), (['east'], ['west']))
+        live = self.call('/api/fittings/lookup', self.gear_request_body(gear_query_value='quarter lock'))[1]
+        self.assertEqual((live['release'], live['rewrites']), (1, []))
+        launch = {'ruling': ruling['ruling'], 'operation_id': 'launch-quarter-lock'}
+        status, report = self.call('/api/lexicon/commits', launch, 'runtime-proof-key')
+        self.assertEqual((status, report['revision']), (200, 2))
+        handover = {'query': 'quarter lock', 'at': self.gear_as_of, 'options': {'minimum': 24}}
+        status, flagged = self.call('/api/fittings/lookup', handover)
+        self.assertEqual((status, flagged['error']), (422, 'ambiguous-alias'))
+        scoped = self.call('/api/fittings/lookup', handover | {'options': {'minimum': 24, 'quay': 'east'}})[1]
+        self.assertEqual(scoped['items'][0]['terminal_yard'], 'qx-e25')
+        status, _ = self.call('/api/lexicon/cancellations', {'ruling': ruling['ruling'], 'operation_id': 'stop-1'}, 'runtime-proof-key')
+        self.assertEqual(status, 409)

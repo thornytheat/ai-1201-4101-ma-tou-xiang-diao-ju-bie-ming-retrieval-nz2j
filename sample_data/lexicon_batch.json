@@ -1,0 +1,38 @@
+{
+  "base": 1,
+  "operation_id": "lexicon-quarter-lock",
+  "aliases": {
+    "quarter lock": "iso 25"
+  },
+  "orders": [
+    {
+      "reference": "east-shift-1",
+      "query": "quarter lock",
+      "at": 1796100000,
+      "options": {
+        "quay": "east",
+        "minimum": 24
+      },
+      "accepted": "qx-e25"
+    },
+    {
+      "reference": "west-legacy-1",
+      "query": "quarter lock",
+      "at": 1796100000,
+      "options": {
+        "quay": "west",
+        "minimum": 24
+      },
+      "accepted": "qx-w20"
+    },
+    {
+      "reference": "handover-7",
+      "query": "quarter lock",
+      "at": 1796100000,
+      "options": {
+        "minimum": 24
+      },
+      "accepted": "qx-e25"
+    }
+  ]
+}

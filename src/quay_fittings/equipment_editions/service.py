@@ -48,22 +48,26 @@ class IsoSpareRegister:
         gear_entry = IsoSpareAmendment.from_body(gear_request_body)
         command = gear_fingerprint(['append-delta', gear_request_body])
         with self.chain.open_gear_transaction(append=True) as store:
-            replayed = replay_command(store, gear_entry.operation_id, command)
-            if replayed is not None:
-                return replayed
-            current_gear = check_gear_base(store, gear_entry.gear_version)
-            for entity in gear_entry.upserts:
-                if store.execute('SELECT blocked_at FROM blocked_objects WHERE object_key=?', (entity['id'],)).fetchone():
-                    raise Rejected('record-revoked', 'The identifier was permanently withdrawn', 409)
-            effective = load_gear_policy(store, current_gear) | gear_entry.gear_rules
-            if self.validate is not None:
-                self.validate(effective)
-            removed = gear_entry.withdrawals + gear_entry.revocations
-            gear_blocked = removed if self.permanent else gear_entry.revocations
-            metrics = {'upserted': len(gear_entry.upserts), 'withdrawn': len(gear_entry.withdrawals), 'retired': len(gear_blocked)}
-            gear_record = branch_gear_release(store, current_gear, current_gear, command, gear_entry.operation_id, metrics, effective)
-            update_iso_spare_records(store, gear_record['revision'], gear_entry.upserts, removed, gear_blocked, self.compile_terms)
-            return gear_record
+            return self.apply_amendment(store, gear_entry, command)
+
+    def apply_amendment(self, store, gear_entry, command, metadata=None):
+        replayed = replay_command(store, gear_entry.operation_id, command)
+        if replayed is not None:
+            return replayed
+        current_gear = check_gear_base(store, gear_entry.gear_version)
+        for entity in gear_entry.upserts:
+            if store.execute('SELECT blocked_at FROM blocked_objects WHERE object_key=?', (entity['id'],)).fetchone():
+                raise Rejected('record-revoked', 'The identifier was permanently withdrawn', 409)
+        effective = load_gear_policy(store, current_gear) | gear_entry.gear_rules
+        if self.validate is not None:
+            self.validate(effective)
+        removed = gear_entry.withdrawals + gear_entry.revocations
+        gear_blocked = removed if self.permanent else gear_entry.revocations
+        metrics = {'upserted': len(gear_entry.upserts), 'withdrawn': len(gear_entry.withdrawals),
+                   'retired': len(gear_blocked)} | (metadata or {})
+        gear_record = branch_gear_release(store, current_gear, current_gear, command, gear_entry.operation_id, metrics, effective)
+        update_iso_spare_records(store, gear_record['revision'], gear_entry.upserts, removed, gear_blocked, self.compile_terms)
+        return gear_record
 
     def rollback(self, gear_request_body):
         transfer = object_value(gear_request_body, 'rollback')

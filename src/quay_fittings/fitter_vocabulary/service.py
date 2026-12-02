@@ -1,11 +1,14 @@
 from ..contracts import Rejected
 from .contracts import LiftEnvelopeQuery, allow_required_terms, read_lift_envelope, review_areas, start
-from .formulation import apply, dictionary
+from .formulation import apply, dictionary, scope_maps
 
 
 def review_certify_dictionary(gear_rules):
     dictionary(gear_rules)
-    review_areas(gear_rules)
+    allowed = review_areas(gear_rules)
+    for area in scope_maps(gear_rules):
+        if area not in allowed:
+            raise Rejected('invalid-dictionary-scopes', f'{area} is outside published coverage')
     allow_required_terms(frozenset(), gear_rules)
 
 

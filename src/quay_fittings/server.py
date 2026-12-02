@@ -11,6 +11,9 @@ from .portal import GEAR_EXPOSURE_ENABLED, GEAR_LOOKUP
 
 GEAR_PUBLISH = '/api/releases'
 GEAR_REVERT = '/api/rollbacks'
+LEXICON_REHEARSALS = '/api/lexicon/rehearsals'
+LEXICON_COMMITS = '/api/lexicon/commits'
+LEXICON_CANCELLATIONS = '/api/lexicon/cancellations'
 EXPOSURE_PATH = '/api/exposures'
 MAX_BODY = 2 * 1024 * 1024
 
@@ -49,7 +52,8 @@ class Credentials:
 
 
 def routes():
-    gear_channels = {'GET': ['/healthz', '/routes'], 'POST': [GEAR_LOOKUP, GEAR_PUBLISH, GEAR_REVERT]}
+    gear_channels = {'GET': ['/healthz', '/routes'],
+                     'POST': [GEAR_LOOKUP, GEAR_PUBLISH, GEAR_REVERT, LEXICON_REHEARSALS, LEXICON_COMMITS, LEXICON_CANCELLATIONS]}
     if GEAR_EXPOSURE_ENABLED:
         gear_channels['POST'].append(EXPOSURE_PATH)
     return gear_channels
@@ -118,6 +122,12 @@ class Handler(BaseHTTPRequestHandler):
                     gear_response = self.portal.gear_registry.publish(data)
                 elif path == GEAR_REVERT:
                     gear_response = self.portal.gear_registry.rollback(data)
+                elif path == LEXICON_REHEARSALS:
+                    gear_response = self.portal.lexicon.rehearse(data)
+                elif path == LEXICON_COMMITS:
+                    gear_response = self.portal.lexicon.commit(data)
+                elif path == LEXICON_CANCELLATIONS:
+                    gear_response = self.portal.lexicon.cancel(data)
                 else:
                     gear_response = self.portal.gear_registry.exposure(data)
             self.send_json(200, gear_response)
