@@ -1,0 +1,267 @@
+{
+  "base": 1,
+  "operation_id": "feed-incident",
+  "remove": [],
+  "upsert": [
+    {
+      "area": "east",
+      "certificate_until": 1796107200,
+      "certified": true,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "qx-e25-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 145,
+      "design_load_tonnes": 38.0,
+      "desk": "main-desk",
+      "dispatch_priority": 0.8,
+      "downtime_minutes": 20.0,
+      "fitting_name": "Twist Lock · ISO 25 桥吊快换件",
+      "id": "qx-e25",
+      "inspected_at": 1796099400,
+      "iso_spare_facets": [
+        "twist lock",
+        "accessible",
+        "walk-up"
+      ],
+      "iso_spare_group": "central-series",
+      "iso_spare_live_from": 1796013600,
+      "iso_spare_live_until": 1796121600,
+      "iso_spare_publisher": "operations",
+      "iso_spare_terms": [
+        "twist lock",
+        "tlck"
+      ],
+      "location": [
+        125,
+        35
+      ],
+      "measurement_unit": "tonne",
+      "plan_lift_batch": "readings-1",
+      "plan_lift_updated_at": 1796099930,
+      "plant_status": "open",
+      "profiles": [
+        "iso-40",
+        "iso-20"
+      ],
+      "quay_stock_cert": "field-log",
+      "rating": "17t?",
+      "recorded_at": 1796099700,
+      "safety_margin_pct": 22.0,
+      "spreader_series": "quay_fittings-office",
+      "transverse_clearance_mm": 325.0
+    },
+    {
+      "area": "east",
+      "certificate_until": 1796107200,
+      "certified": true,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "qx-e40-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 255,
+      "design_load_tonnes": 41.1,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "downtime_minutes": 25.0,
+      "fitting_name": "Twist Lock · 偏置导向换件",
+      "id": "qx-e40",
+      "inspected_at": 1796099310,
+      "iso_spare_facets": [
+        "twist lock",
+        "accessible",
+        "walk-up"
+      ],
+      "iso_spare_group": "central-series",
+      "iso_spare_live_from": 1796013600,
+      "iso_spare_live_until": 1796121600,
+      "iso_spare_publisher": "operations",
+      "iso_spare_terms": [
+        "twist lock",
+        "tlck"
+      ],
+      "location": [
+        195,
+        65
+      ],
+      "measurement_unit": "tonne",
+      "plan_lift_batch": "readings-1",
+      "plan_lift_updated_at": 1796099890,
+      "plant_status": "open",
+      "profiles": [
+        "iso-40",
+        "iso-20"
+      ],
+      "quay_stock_cert": "publisher-register",
+      "rating": "17t?",
+      "recorded_at": 1796099700,
+      "safety_margin_pct": 23.4,
+      "spreader_series": "quay_fittings-satellite",
+      "transverse_clearance_mm": 338.75
+    },
+    {
+      "area": "east",
+      "certificate_until": 1796107200,
+      "certified": true,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "qx-e45-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 365,
+      "design_load_tonnes": 44.2,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "downtime_minutes": 30.0,
+      "fitting_name": "Twist Lock · 重载三号备件",
+      "id": "qx-e45",
+      "inspected_at": 1796099220,
+      "iso_spare_facets": [
+        "twist lock",
+        "accessible",
+        "walk-up"
+      ],
+      "iso_spare_group": "qx-e45",
+      "iso_spare_live_from": 1796013600,
+      "iso_spare_live_until": 1796121600,
+      "iso_spare_publisher": "operations",
+      "iso_spare_terms": [
+        "twist lock",
+        "tlck"
+      ],
+      "location": [
+        265,
+        95
+      ],
+      "measurement_unit": "tonne",
+      "plan_lift_batch": "readings-2",
+      "plan_lift_updated_at": 1796099850,
+      "plant_status": "open",
+      "profiles": [
+        "iso-40",
+        "iso-20"
+      ],
+      "quay_stock_cert": "field-log",
+      "rating": "17t?",
+      "recorded_at": 1796099700,
+      "safety_margin_pct": 24.8,
+      "spreader_series": "quay_fittings-office",
+      "transverse_clearance_mm": 352.5
+    },
+    {
+      "area": "west",
+      "certificate_until": 1796107200,
+      "certified": true,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "qx-w20-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 475,
+      "design_load_tonnes": 47.3,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "downtime_minutes": 35.0,
+      "fitting_name": "Twist Lock · 西区配套件",
+      "id": "qx-w20",
+      "inspected_at": 1796099130,
+      "iso_spare_facets": [
+        "twist lock",
+        "accessible",
+        "walk-up"
+      ],
+      "iso_spare_group": "qx-w20",
+      "iso_spare_live_from": 1796013600,
+      "iso_spare_live_until": 1796121600,
+      "iso_spare_publisher": "operations",
+      "iso_spare_terms": [
+        "twist lock",
+        "tlck"
+      ],
+      "location": [
+        335,
+        125
+      ],
+      "measurement_unit": "tonne",
+      "plan_lift_batch": "readings-2",
+      "plan_lift_updated_at": 1796099810,
+      "plant_status": "open",
+      "profiles": [
+        "iso-40",
+        "iso-20"
+      ],
+      "quay_stock_cert": "publisher-register",
+      "rating": "17t?",
+      "recorded_at": 1796099700,
+      "safety_margin_pct": 26.2,
+      "spreader_series": "quay_fittings-satellite",
+      "transverse_clearance_mm": 366.25
+    },
+    {
+      "area": "east",
+      "certificate_until": 1796107200,
+      "certified": false,
+      "checkpoints": [
+        {
+          "at": 1796099820,
+          "authority": "field-office",
+          "reference": "qx-fail-pass",
+          "signature": "verified"
+        }
+      ],
+      "default_walk_m": 585,
+      "design_load_tonnes": 50.4,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "downtime_minutes": 40.0,
+      "fitting_name": "Twist Lock · 待核检夹具",
+      "id": "qx-fail",
+      "inspected_at": 1796099040,
+      "iso_spare_facets": [
+        "twist lock",
+        "accessible",
+        "walk-up"
+      ],
+      "iso_spare_group": "qx-fail",
+      "iso_spare_live_from": 1796013600,
+      "iso_spare_live_until": 1796121600,
+      "iso_spare_publisher": "operations",
+      "iso_spare_terms": [
+        "twist lock",
+        "tlck"
+      ],
+      "location": [
+        405,
+        155
+      ],
+      "measurement_unit": "tonne",
+      "plan_lift_batch": "readings-3",
+      "plan_lift_updated_at": 1796099770,
+      "plant_status": "open",
+      "profiles": [
+        "iso-40",
+        "iso-20"
+      ],
+      "quay_stock_cert": "field-log",
+      "rating": "17t?",
+      "recorded_at": 1796099700,
+      "safety_margin_pct": 27.6,
+      "spreader_series": "quay_fittings-office",
+      "transverse_clearance_mm": 380.0
+    }
+  ]
+}
